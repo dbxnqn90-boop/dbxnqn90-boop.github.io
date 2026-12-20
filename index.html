@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="light only">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이서 대시보드">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="mascot.png">
+<link rel="manifest" href="manifest.json">
+<title>이서의 아침 대시보드</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif;
+    color: #1e293b;
+    background-color: #fffdf6;
+    background-image: -webkit-linear-gradient(155deg, #fffbe8 0%, #eefcf7 50%, #eef6ff 100%);
+    background-image: linear-gradient(155deg, #fffbe8 0%, #eefcf7 50%, #eef6ff 100%);
+  }
+
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px 24px 16px;
+  }
+
+  .clearfix:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  /* Topbar */
+  .topbar {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(30, 64, 80, 0.05);
+  }
+
+  .brand {
+    float: left;
+    padding-top: 2px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .nav-tabs {
+    float: right;
+  }
+
+  .tab-btn {
+    min-height: 40px;
+    padding: 8px 15px;
+    margin-left: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tab-btn.active {
+    background: #fef08a;
+    color: #854d0e;
+    border-color: #fde047;
+  }
+
+  /* Alarm Banner */
+  .alarm-banner {
+    display: none;
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    color: #78350f;
+  }
+
+  .alarm-banner.show {
+    display: block;
+  }
+
+  .alarm-text {
+    float: left;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 36px;
+  }
+
+  .alarm-stop {
+    float: right;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #f59e0b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 2-Column Layout compatible with iOS 9.3.5 */
+  .col-left {
+    float: left;
+    width: 48%;
+    margin-right: 2%;
+  }
+
+  .col-right {
+    float: left;
+    width: 50%;
+  }
+
+  @media (max-width: 760px) {
+    .brand, .nav-tabs { float: none; }
+    .nav-tabs { margin-top: 8px; }
+    .tab-btn { margin-left: 0; margin-right: 6px; }
+    .col-left, .col-right { float: none; width: 100%; margin-right: 0; }
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(30, 64, 80, 0.05);
+  }
+
+  .card-head {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  /* Clock */
+  .clock-card {
+    background-color: #ffffff;
+    background-image: -webkit-linear-gradient(135deg, #fffbeb 0%, #ffffff 70%);
+    background-image: linear-gradient(135deg, #fffbeb 0%, #ffffff 70%);
+  }
+
+  .date-line {
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .clock-digits {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #0f172a;
+    margin: 4px 0 8px 0;
+    line-height: 1.05;
+  }
+
+  .countdown-pill {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #e0f7f4;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .alarm-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    margin-left: 6px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Weather */
+  .weather-main {
+    margin-bottom: 8px;
+  }
+
+  .weather-temp {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0284c7;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  .weather-desc {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.4;
+  }
+
+  .outfit-box {
+    background: #f0f9ff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #0369a1;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  /* Mascot & Affirmation */
+  .mascot-wrap {
+    display: table;
+    width: 100%;
+  }
+
+  .mascot-img-cell {
+    display: table-cell;
+    width: 82px;
+    vertical-align: middle;
+  }
+
+  .mascot-img {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    border: 2px solid #fde68a;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mascot-text-cell {
+    display: table-cell;
+    vertical-align: middle;
+    padding-left: 10px;
+  }
+
+  .affirm-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .cheer-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #fce7f3;
+    color: #be185d;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Study Checklist */
+  .study-item {
+    display: table;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+  }
+
+  .study-item.done {
+    opacity: 0.65;
+    border-color: #10b981;
+  }
+
+  .study-check {
+    display: table-cell;
+    width: 34px;
+    vertical-align: middle;
+    font-size: 20px;
+  }
+
+  .study-info {
+    display: table-cell;
+    vertical-align: middle;
+  }
+
+  .study-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .study-item.done .study-title {
+    text-decoration: line-through;
+  }
+
+  .study-sub {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .study-badge {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f766e;
+  }
+
+  /* Week & Meals */
+  .week-row {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+  }
+
+  .week-row.today {
+    background: #fefce8;
+    border-color: #facc15;
+  }
+
+  .week-day {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .week-detail {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.45;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  .tag-event { background: #fce7f3; color: #be185d; }
+  .tag-fixed { background: #e0f2fe; color: #0369a1; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar clearfix">
+    <div class="brand">
+      <div class="brand-title">🌸 이서의 아침 대시보드</div>
+      <div class="brand-sub" id="brandSub">예간어린이집 해란초반 · 용인 고림동</div>
+    </div>
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" id="btnTabDash" onclick="switchTab('dash')">☀️ 대시보드</button>
+      <button type="button" class="tab-btn" id="btnTabIseo" onclick="switchTab('iseo')">🧒 이서:)</button>
+    </div>
+  </div>
+
+  <div class="alarm-banner clearfix" id="alarmBanner">
+    <div class="alarm-text">⏰ 08:25 등원 알람! 이서야, 이제 어린이집 갈 준비할 시간이야!</div>
+    <button type="button" class="alarm-stop" onclick="dismissAlarm()">확인했어요</button>
+  </div>
+
+  <!-- TAB 1: DASHBOARD -->
+  <div id="tabDash" class="clearfix">
+    <div class="col-left">
+      <div class="card clock-card">
+        <div class="date-line" id="dateLine">불러오는 중...</div>
+        <div class="clock-digits" id="clockDigits">00:00:00</div>
+        <div>
+          <span class="countdown-pill" id="countdownPill">등원까지 계산 중</span>
+          <span class="alarm-pill">⏰ 평일 08:25 등원 알람</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">🌤️ 오늘 고림동 날씨 & 옷차림</div>
+        <div id="weatherBox">날씨 정보를 불러오는 중...</div>
+      </div>
+
+      <div class="card">
+        <div class="mascot-wrap">
+          <div class="mascot-img-cell">
+            <img src="mascot.png" alt="이서 캐릭터" class="mascot-img">
+          </div>
+          <div class="mascot-text-cell">
+            <div class="affirm-text" id="affirmText">오늘도 씩씩하고 즐겁게 시작해요!</div>
+            <button type="button" class="cheer-btn" onclick="nextCheer()">💛 엄마 응원 한마디</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div class="card">
+        <div class="card-head" id="studyHeadDash">📚 오늘 해야 하는 학습 (0/4)</div>
+        <div id="studyListDash"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">🎒 다가오는 어린이집 소식</div>
+        <div id="upcomingBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ISEO -->
+  <div id="tabIseo" class="hidden clearfix">
+    <div class="col-left">
+      <div class="card">
+        <div class="card-head" id="studyHeadIseo">📚 매일 학습량 체크 (0/4)</div>
+        <div id="studyListIseo"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">🍱 오늘/내일 식단표</div>
+        <div id="mealBox"></div>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div class="card">
+        <div class="card-head">🗓️ 이번 주 어린이집 일정</div>
+        <div id="weekBox"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+(function() {
+  var DATA = window.ISEO_DASHBOARD_DATA || {};
+  var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  var cheerIdx = 0;
+  var alarmDismissedDate = "";
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function getDateKey(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function isHoliday(dateKey) {
+    var list = DATA.holidays || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === dateKey) return true;
+    }
+    return false;
+  }
+
+  function playBeep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 660;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(0);
+      setTimeout(function() {
+        osc.stop(0);
+        if (ctx.close) ctx.close();
+      }, 280);
+    } catch (e) {}
+  }
+
+  function updateClock() {
+    var now = new Date();
+    var dateKey = getDateKey(now);
+    var dayName = DAYS[now.getDay()];
+    document.getElementById("dateLine").innerHTML =
+      now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 (" + dayName + ")";
+    document.getElementById("clockDigits").innerHTML =
+      pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+
+    var depStr = DATA.defaultDeparture || "09:00";
+    var parts = depStr.split(":");
+    var depH = parseInt(parts[0], 10);
+    var depM = parseInt(parts[1], 10);
+    var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), depH, depM, 0);
+    var diffSec = Math.floor((target.getTime() - now.getTime()) / 1000);
+    var pill = document.getElementById("countdownPill");
+
+    if (now.getDay() === 0 || now.getDay() === 6 || isHoliday(dateKey)) {
+      pill.innerHTML = "오늘은 쉬는 날이에요 🌸";
+    } else if (diffSec > 0) {
+      var h = Math.floor(diffSec / 3600);
+      var m = Math.floor((diffSec % 3600) / 60);
+      pill.innerHTML = h > 0 ? ("등원까지 " + h + "시간 " + m + "분") : ("등원까지 " + m + "분 남았어요");
+    } else {
+      pill.innerHTML = "오늘도 씩씩하게 등원! ✨";
+    }
+
+    // Weekday 08:25 alarm (excluding holidays)
+    var hhmm = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+    var isWeekday = now.getDay() >= 1 && now.getDay() <= 5 && !isHoliday(dateKey);
+    if (isWeekday && hhmm === (DATA.alarmTime || "08:25") && alarmDismissedDate !== dateKey) {
+      var banner = document.getElementById("alarmBanner");
+      if (banner.className.indexOf("show") === -1) {
+        banner.className = "alarm-banner clearfix show";
+        playBeep();
+      }
+    }
+  }
+
+  window.dismissAlarm = function() {
+    alarmDismissedDate = getDateKey(new Date());
+    document.getElementById("alarmBanner").className = "alarm-banner clearfix";
+  };
+
+  window.switchTab = function(name) {
+    var isDash = name === "dash";
+    document.getElementById("tabDash").className = isDash ? "clearfix" : "hidden clearfix";
+    document.getElementById("tabIseo").className = isDash ? "hidden clearfix" : "clearfix";
+    document.getElementById("btnTabDash").className = isDash ? "tab-btn active" : "tab-btn";
+    document.getElementById("btnTabIseo").className = isDash ? "tab-btn" : "tab-btn active";
+  };
+
+  window.nextCheer = function() {
+    var list = DATA.cheers || [];
+    if (!list.length) return;
+    cheerIdx = (cheerIdx + 1) % list.length;
+    document.getElementById("affirmText").innerHTML = list[cheerIdx];
+  };
+
+  function renderWeather() {
+    var todayKey = getDateKey(new Date());
+    var map = DATA.weatherByDate || {};
+    var w = map[todayKey];
+    if (!w) {
+      for (var k in map) {
+        if (map.hasOwnProperty(k)) { w = map[k]; break; }
+      }
+    }
+    var box = document.getElementById("weatherBox");
+    if (!w) {
+      box.innerHTML = "등록된 날씨 정보가 없어요.";
+      return;
+    }
+    box.innerHTML =
+      '<div class="weather-main">' +
+        '<span class="weather-temp">' + w.temp + '°C</span>' +
+        '<span class="weather-desc"><strong>' + w.condition + '</strong> (최고 ' + w.high + '° / 최저 ' + w.low + '°)<br>미세먼지 ' + w.dustGrade + '</span>' +
+      '</div>' +
+      '<div class="outfit-box">🧥 ' + w.outfitTip + '</div>';
+  }
+
+  function getStudyDoneMap() {
+    var todayKey = getDateKey(new Date());
+    try {
+      var raw = window.localStorage.getItem("iseo_study_" + todayKey);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveStudyDoneMap(map) {
+    var todayKey = getDateKey(new Date());
+    try {
+      window.localStorage.setItem("iseo_study_" + todayKey, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  window.toggleStudy = function(id) {
+    var map = getStudyDoneMap();
+    map[id] = !map[id];
+    saveStudyDoneMap(map);
+    renderStudies();
+  };
+
+  function renderStudies() {
+    var list = DATA.studies || [];
+    var doneMap = getStudyDoneMap();
+    var doneCount = 0;
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      var isDone = !!doneMap[item.id];
+      if (isDone) doneCount++;
+      html +=
+        '<div class="study-item' + (isDone ? ' done' : '') + '" style="background:' + item.bg + ';" onclick="toggleStudy(\'' + item.id + '\')">' +
+          '<div class="study-check">' + (isDone ? '✅' : '⬜') + '</div>' +
+          '<div class="study-info">' +
+            '<div class="study-title">' + item.title + '</div>' +
+            '<div class="study-sub">' + item.sub + '</div>' +
+          '</div>' +
+          '<div class="study-badge">' + item.amount + '</div>' +
+        '</div>';
+    }
+    document.getElementById("studyHeadDash").innerHTML = "📚 오늘 해야 하는 학습 (" + doneCount + "/" + list.length + ")";
+    document.getElementById("studyHeadIseo").innerHTML = "📚 매일 학습량 체크 (" + doneCount + "/" + list.length + ")";
+    document.getElementById("studyListDash").innerHTML = html;
+    document.getElementById("studyListIseo").innerHTML = html;
+  }
+
+  function renderEventsAndWeek() {
+    var events = DATA.events || [];
+    var now = new Date();
+    var todayKey = getDateKey(now);
+
+    // Upcoming 3 events
+    var upHtml = "";
+    var shown = 0;
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      var endK = ev.endDate || ev.date;
+      if (endK >= todayKey && shown < 3) {
+        shown++;
+        upHtml +=
+          '<div class="week-row">' +
+            '<div class="week-day">' + ev.label + ' · ' + ev.title + '</div>' +
+            '<div class="week-detail">🎒 준비물: ' + ev.supplies + '</div>' +
+          '</div>';
+      }
+    }
+    document.getElementById("upcomingBox").innerHTML = upHtml || "예정된 행사가 없어요.";
+
+    // Weekly Mon~Fri (if Sat/Sun, show upcoming Mon~Fri)
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dow = base.getDay();
+    var offsetToMon = dow === 0 ? 1 : (dow === 6 ? 2 : 1 - dow);
+    base.setDate(base.getDate() + offsetToMon);
+
+    var weekHtml = "";
+    for (var d = 0; d < 5; d++) {
+      var cur = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d);
+      var k = getDateKey(cur);
+      var dayIdx = cur.getDay();
+      var tags = "";
+      var fixed = DATA.weeklyFixed && DATA.weeklyFixed[dayIdx];
+      if (fixed) {
+        tags += '<span class="tag tag-fixed">' + fixed + '</span> ';
+      }
+      for (var j = 0; j < events.length; j++) {
+        var e = events[j];
+        var eEnd = e.endDate || e.date;
+        if (k >= e.date && k <= eEnd) {
+          tags += '<span class="tag tag-event">' + e.title + '</span> ';
+        }
+      }
+      var meal = DATA.meals && DATA.meals[k];
+      var mealStr = meal ? ("점심: " + meal.lunch) : "식단 정보 없음";
+      weekHtml +=
+        '<div class="week-row' + (k === todayKey ? ' today' : '') + '">' +
+          '<div class="week-day">' + (cur.getMonth() + 1) + '월 ' + cur.getDate() + '일 (' + DAYS[dayIdx] + ') ' + tags + '</div>' +
+          '<div class="week-detail">' + mealStr + '</div>' +
+        '</div>';
+    }
+    document.getElementById("weekBox").innerHTML = weekHtml;
+
+    // Meals box (today or next available 2 days)
+    var mealHtml = "";
+    var mealCount = 0;
+    var meals = DATA.meals || {};
+    for (var mk in meals) {
+      if (meals.hasOwnProperty(mk) && mk >= todayKey && mealCount < 2) {
+        mealCount++;
+        var m = meals[mk];
+        mealHtml +=
+          '<div class="week-row">' +
+            '<div class="week-day">' + mk.slice(5) + ' (' + m.day + ')' + (m.note ? ' · ' + m.note : '') + '</div>' +
+            '<div class="week-detail">오전간식: ' + m.amSnack + '<br>점심: ' + m.lunch + '<br>오후간식: ' + m.pmSnack + '</div>' +
+          '</div>';
+      }
+    }
+    document.getElementById("mealBox").innerHTML = mealHtml || "식단표가 없어요.";
+  }
+
+  // Init
+  var affirms = DATA.affirmations || [];
+  if (affirms.length) {
+    document.getElementById("affirmText").innerHTML = affirms[new Date().getDate() % affirms.length];
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+  renderWeather();
+  renderStudies();
+  renderEventsAndWeek();
+})();
+</script>
+</body>
+</html>

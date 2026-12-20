@@ -1,0 +1,16 @@
+{
+  "name": "이서의 아침 대시보드",
+  "short_name": "이서 대시보드",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#FFFDF6",
+  "theme_color": "#FFF5D6",
+  "icons": [
+    {
+      "src": "mascot.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
