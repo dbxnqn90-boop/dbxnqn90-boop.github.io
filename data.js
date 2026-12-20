@@ -158,7 +158,8 @@ window.ISEO_DASHBOARD_DATA = {
     }
   ],
   weeklyFixed: {
-    2: "16:30 영어놀이터"
+    2: "16:30 영어놀이터",
+    4: "미술학원"
   },
   studies: [
     { id: "gitan", title: "기탄수학", amount: "1쪽", sub: "기탄수학 D-1", bg: "#E0F2FE" },

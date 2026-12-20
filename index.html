@@ -335,6 +335,11 @@
     text-overflow: ellipsis;
   }
 
+  .cal-ev.cal-fixed {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
   .cal-table td.holiday .cal-ev {
     background: #ffe4e6;
     color: #be123c;
@@ -852,19 +857,25 @@
       if (isHoliday(k)) cls.push("holiday");
       if (k === todayKey) cls.push("today");
 
-      var evLabel = "";
+      var evTagsHtml = "";
       for (var j = 0; j < events.length; j++) {
         var e = events[j];
         var eEnd = e.endDate || e.date;
         if (k >= e.date && k <= eEnd) {
-          evLabel = shortEventLabel(e.title);
+          if (e.title && e.title.indexOf("가정학습") >= 0) continue;
+          evTagsHtml += '<div class="cal-ev">' + shortEventLabel(e.title) + '</div>';
           break;
         }
+      }
+      var fixedTitle = DATA.weeklyFixed && DATA.weeklyFixed[col];
+      if (fixedTitle && !isHoliday(k)) {
+        var shortFixed = fixedTitle.replace(/^\d{1,2}:\d{2}\s*/, "");
+        evTagsHtml += '<div class="cal-ev cal-fixed">' + shortFixed + '</div>';
       }
 
       html += '<td class="' + cls.join(" ") + '">' +
         '<div class="cal-num">' + d + '</div>' +
-        (evLabel ? '<div class="cal-ev">' + evLabel + '</div>' : '') +
+        evTagsHtml +
         '</td>';
       col++;
     }
