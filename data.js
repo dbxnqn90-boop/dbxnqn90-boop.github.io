@@ -1,5 +1,5 @@
 window.ISEO_DASHBOARD_DATA = {
-  updatedAt: "2026-12-20 11:50",
+  updatedAt: "2026-12-21 07:18",
   childName: "이서",
   kindergarten: "예간어린이집 해란초반",
   defaultDeparture: "09:00",
@@ -36,15 +36,15 @@ window.ISEO_DASHBOARD_DATA = {
     },
     "2026-12-21": {
       place: "용인시 처인구 고림동",
-      temp: -6,
-      condition: "구름 조금 · 오후 눈날림",
+      temp: -7,
+      condition: "맑음 · 밤 늦게 눈날림",
       high: 3,
-      low: -6,
-      feelsLike: -6,
+      low: -7,
+      feelsLike: -7,
       dustGrade: "보통",
-      pm10: null,
-      pm25: null,
-      outfitTip: "키즈카페 소풍 날! 겉옷은 두꺼운 패딩, 안에는 활동 편한 체육복을 입혀 주세요."
+      pm10: 26,
+      pm25: 22,
+      outfitTip: "아침 -7도 춥고 낮엔 3도! 키즈카페 소풍 날이니 겉옷은 두꺼운 패딩, 안에는 체육복을 입혀 주세요."
     }
   },
   meals: {
