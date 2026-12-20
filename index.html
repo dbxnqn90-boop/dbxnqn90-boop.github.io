@@ -56,14 +56,14 @@
   }
 
   .brand-title {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 800;
     color: #0f172a;
     line-height: 1.2;
   }
 
   .brand-sub {
-    font-size: 12px;
+    font-size: 13px;
     color: #64748b;
     margin-top: 2px;
   }
@@ -154,8 +154,33 @@
     box-shadow: 0 6px 16px rgba(30, 64, 80, 0.05);
   }
 
+  .card-study {
+    background: #fffdf0;
+    border-color: #fde68a;
+  }
+
+  .card-meal {
+    background: #f3fbf7;
+    border-color: #bbf7d0;
+  }
+
+  .card-week {
+    background: #f5f7ff;
+    border-color: #c7d2fe;
+  }
+
+  .card-meal .week-row,
+  .card-week .week-row {
+    background: #ffffff;
+  }
+
+  .card-meal .week-row.today,
+  .card-week .week-row.today {
+    background: #fefce8;
+  }
+
   .card-head {
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 800;
     color: #0f172a;
     margin-bottom: 10px;
@@ -169,13 +194,13 @@
   }
 
   .date-line {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     color: #64748b;
   }
 
   .clock-digits {
-    font-size: 48px;
+    font-size: 54px;
     font-weight: 800;
     letter-spacing: 1px;
     color: #0f172a;
@@ -189,7 +214,7 @@
     border-radius: 999px;
     background: #e0f7f4;
     color: #0f766e;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
   }
 
@@ -200,7 +225,7 @@
     border-radius: 999px;
     background: #fef3c7;
     color: #92400e;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
   }
 
@@ -210,7 +235,7 @@
   }
 
   .weather-temp {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 800;
     color: #0284c7;
     display: inline-block;
@@ -221,7 +246,7 @@
   .weather-desc {
     display: inline-block;
     vertical-align: middle;
-    font-size: 14px;
+    font-size: 16px;
     color: #334155;
     line-height: 1.4;
   }
@@ -230,7 +255,7 @@
     background: #f0f9ff;
     border-radius: 12px;
     padding: 10px 12px;
-    font-size: 13px;
+    font-size: 15px;
     color: #0369a1;
     font-weight: 600;
     line-height: 1.45;
@@ -264,7 +289,7 @@
   }
 
   .affirm-text {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     color: #1e293b;
     line-height: 1.4;
@@ -312,7 +337,7 @@
   }
 
   .study-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 800;
     color: #0f172a;
   }
@@ -322,7 +347,7 @@
   }
 
   .study-sub {
-    font-size: 12px;
+    font-size: 14px;
     color: #475569;
     margin-top: 2px;
   }
@@ -331,7 +356,7 @@
     display: table-cell;
     vertical-align: middle;
     text-align: right;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: #0f766e;
   }
@@ -351,23 +376,23 @@
   }
 
   .week-day {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 800;
     color: #0f172a;
     margin-bottom: 4px;
   }
 
   .week-detail {
-    font-size: 13px;
+    font-size: 15px;
     color: #334155;
-    line-height: 1.45;
+    line-height: 1.48;
   }
 
   .tag {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     margin-right: 4px;
   }
@@ -443,19 +468,19 @@
   <!-- TAB 2: ISEO -->
   <div id="tabIseo" class="hidden clearfix">
     <div class="col-left">
-      <div class="card">
+      <div class="card card-study">
         <div class="card-head" id="studyHeadIseo">📚 매일 학습량 체크 (0/4)</div>
         <div id="studyListIseo"></div>
       </div>
 
-      <div class="card">
+      <div class="card card-meal">
         <div class="card-head">🍱 오늘/내일 식단표</div>
         <div id="mealBox"></div>
       </div>
     </div>
 
     <div class="col-right">
-      <div class="card">
+      <div class="card card-week">
         <div class="card-head">🗓️ 이번 주 어린이집 일정</div>
         <div id="weekBox"></div>
       </div>
