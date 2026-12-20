@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="이서 대시보드">
+<meta name="apple-mobile-web-app-title" content="우리 집 대시보드">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="mascot.png">
 <link rel="manifest" href="manifest.json">
-<title>이서의 아침 대시보드</title>
+<title>우리 집 대시보드</title>
 <style>
   * {
     box-sizing: border-box;
@@ -383,7 +383,7 @@
 
   <div class="topbar clearfix">
     <div class="brand">
-      <div class="brand-title">🌸 이서의 아침 대시보드</div>
+      <div class="brand-title">🏡 우리 집 대시보드</div>
       <div class="brand-sub" id="brandSub">예간어린이집 해란초반 · 용인 고림동</div>
     </div>
     <div class="nav-tabs">
@@ -676,19 +676,30 @@
       if (fixed) {
         tags += '<span class="tag tag-fixed">' + fixed + '</span> ';
       }
+      var dayEvents = [];
       for (var j = 0; j < events.length; j++) {
         var e = events[j];
         var eEnd = e.endDate || e.date;
         if (k >= e.date && k <= eEnd) {
           tags += '<span class="tag tag-event">' + e.title + '</span> ';
+          dayEvents.push(e);
         }
       }
-      var meal = DATA.meals && DATA.meals[k];
-      var mealStr = meal ? ("점심: " + meal.lunch) : "식단 정보 없음";
+      var detailLines = [];
+      for (var m = 0; m < dayEvents.length; m++) {
+        var evItem = dayEvents[m];
+        if (evItem.supplies && evItem.supplies !== "별도 준비물 없음") {
+          detailLines.push("🎒 준비물: " + evItem.supplies);
+        }
+        if (evItem.detail) {
+          detailLines.push("📌 " + evItem.detail);
+        }
+      }
+      var detailStr = detailLines.length ? detailLines.join("<br>") : "일반 보육 · 별도 준비물 없음";
       weekHtml +=
         '<div class="week-row' + (k === todayKey ? ' today' : '') + '">' +
           '<div class="week-day">' + (cur.getMonth() + 1) + '월 ' + cur.getDate() + '일 (' + DAYS[dayIdx] + ') ' + tags + '</div>' +
-          '<div class="week-detail">' + mealStr + '</div>' +
+          '<div class="week-detail">' + detailStr + '</div>' +
         '</div>';
     }
     document.getElementById("weekBox").innerHTML = weekHtml;
