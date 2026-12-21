@@ -1,9 +1,8 @@
-window.ISEO_DASHBOARD_DATA = {
-  updatedAt: "2026-12-21 07:18",
+window.ISEO_MORNING_DATA = {
+  updatedAt: "2026-12-22 07:18",
   childName: "이서",
   kindergarten: "예간어린이집 해란초반",
   defaultDeparture: "09:00",
-  alarmTime: "08:25",
   affirmations: [
     "나는 오늘 새로운 것을 하나 배울 수 있어요.",
     "나는 오늘도 씩씩하고 즐겁게 하루를 시작해요!",
@@ -12,14 +11,10 @@ window.ISEO_DASHBOARD_DATA = {
     "오늘도 맛있게 밥 먹고 건강하게 쑥쑥 자라요."
   ],
   cheers: [
-    "이서야 오늘도 최고로 빛나는 하루 보내자!",
-    "혼자서도 척척 해내는 우리 이서, 정말 대단해!",
-    "씩씩하게 출발! 오늘 어린이집에서도 재미있게 놀다 와!",
-    "엄마가 언제나 이서를 제일 많이 응원해!"
-  ],
-  holidays: [
-    "2026-12-25",
-    "2027-01-01"
+    "이서야 오늘도 최고로 빛나는 하루 보내자! 💛",
+    "혼자서도 척척 해내는 우리 이서, 정말 대단해! ✨",
+    "씩씩하게 출발! 오늘 어린이집에서도 재미있게 놀다 와 🌸",
+    "엄마가 언제나 이서를 제일 많이 응원해! 🫶"
   ],
   weatherByDate: {
     "2026-12-20": {
@@ -32,7 +27,13 @@ window.ISEO_DASHBOARD_DATA = {
       dustGrade: "좋음",
       pm10: 14,
       pm25: 10,
-      outfitTip: "아침 -4도 · 두꺼운 패딩에 니트·목도리까지 따뜻하게 입혀 주세요."
+      outfitTip: "아침 -4°C · 두꺼운 패딩에 니트·목도리까지 따뜻하게 입혀 주세요.",
+      hourly: [
+        { time: "10시", temp: -4, icon: "🌤️", pop: 0 },
+        { time: "13시", temp: 2, icon: "⛅", pop: 0 },
+        { time: "16시", temp: 2, icon: "☀️", pop: 0 },
+        { time: "19시", temp: -1, icon: "🌙", pop: 0 }
+      ]
     },
     "2026-12-21": {
       place: "용인시 처인구 고림동",
@@ -44,7 +45,31 @@ window.ISEO_DASHBOARD_DATA = {
       dustGrade: "보통",
       pm10: 26,
       pm25: 22,
-      outfitTip: "아침 -7도 춥고 낮엔 3도! 키즈카페 소풍 날이니 겉옷은 두꺼운 패딩, 안에는 체육복을 입혀 주세요."
+      outfitTip: "아침 -7°C 춥고 낮엔 3°C! 키즈카페 소풍 날이니 겉옷은 두꺼운 패딩, 안에는 체육복을 입혀 주세요.",
+      hourly: [
+        { time: "08시", temp: -7, icon: "☀️", pop: 0 },
+        { time: "12시", temp: 1, icon: "🌤️", pop: 0 },
+        { time: "16시", temp: 3, icon: "⛅", pop: 3 },
+        { time: "20시", temp: 1, icon: "☁️", pop: 0 }
+      ]
+    },
+    "2026-12-22": {
+      place: "용인시 처인구 고림동",
+      temp: -1,
+      condition: "구름 조금 · 대체로 흐림",
+      high: 6,
+      low: -1,
+      feelsLike: -1,
+      dustGrade: "초미세 나쁨",
+      pm10: 49,
+      pm25: 36,
+      outfitTip: "아침 -1°C, 낮 6°C로 어제보다 포근해요! 산타행사 날이니 크리스마스 의상·초록/빨강 악세사리에 따뜻한 겉옷과 마스크를 챙겨 주세요.",
+      hourly: [
+        { time: "08시", temp: -1, icon: "🌤️", pop: 0 },
+        { time: "12시", temp: 4, icon: "☁️", pop: 0 },
+        { time: "15시", temp: 6, icon: "⛅", pop: 0 },
+        { time: "19시", temp: 3, icon: "☁️", pop: 0 }
+      ]
     }
   },
   meals: {
@@ -114,25 +139,60 @@ window.ISEO_DASHBOARD_DATA = {
   },
   events: [
     {
+      date: "2026-12-01",
+      label: "12월 1일 (화)",
+      title: "농작물 체험 (배추, 무 수확)",
+      supplies: "체육복, 운동화",
+      detail: "원내 농작물 수확 체험"
+    },
+    {
+      date: "2026-12-03",
+      label: "12월 3일 (목)",
+      title: "연령별 김장체험 (파김치)",
+      supplies: "앞치마, 머릿수건, 팔토시, 김장이 묻어도 되는 옷",
+      detail: "해란초반(6세) 파김치 담그기"
+    },
+    {
+      date: "2026-12-11",
+      label: "12월 11일 (금)",
+      title: "흑백요리사 데이! (파김치 & 짜파게티)",
+      supplies: "앞치마, 머릿수건",
+      detail: "김장한 파김치와 면 요리 활동"
+    },
+    {
+      date: "2026-12-14",
+      label: "12월 14일 (월)",
+      title: "소방대피훈련 (월활동)",
+      supplies: "여벌양말",
+      detail: "원내 정기 소방대피훈련"
+    },
+    {
+      date: "2026-12-15",
+      label: "12월 15일 (화)",
+      title: "급식도우미 (열린프로그램)",
+      supplies: "앞치마",
+      detail: "해란초반 급식도우미 활동"
+    },
+    {
       date: "2026-12-21",
       label: "12월 21일 (월)",
       title: "놀이1탄! 키즈카페 (키즈온 광주점)",
       supplies: "체육복, 운동화, 간단한 간식",
-      detail: "오전 10시 출발 / 오후 2시 도착 예정 · 점심 원내 준비"
+      detail: "오전 10시 출발 / 오후 2시 도착 예정 · 점심은 원에서 준비"
     },
     {
       date: "2026-12-22",
       label: "12월 22일 (화)",
       title: "놀이2탄! 산타행사",
       supplies: "크리스마스 의상 또는 초록/빨강 액세사리",
-      detail: "산타할아버지 선물 받는 날"
+      detail: "산타할아버지께 준비해 주신 선물 받는 날"
     },
     {
       date: "2026-12-23",
       label: "12월 23일 (수)",
       title: "놀이3탄! 모루공예",
       supplies: "별도 준비물 없음",
-      detail: "원내 겨울 만들기 활동"
+      detail: "예간어린이집 원내 겨울 만들기 활동"
     },
     {
       date: "2026-12-24",
@@ -146,7 +206,7 @@ window.ISEO_DASHBOARD_DATA = {
       label: "12월 25일 (금)",
       title: "성탄절 (휴원)",
       supplies: "등원 안 해요",
-      detail: "즐거운 크리스마스 연휴"
+      detail: "즐거운 크리스마스 연휴 🎄"
     },
     {
       date: "2026-12-28",
@@ -154,17 +214,79 @@ window.ISEO_DASHBOARD_DATA = {
       label: "12월 28일 (월) ~ 1월 1일 (금)",
       title: "겨울가정학습주간",
       supplies: "가정 보육 시 사전 안내 확인",
-      detail: "연말·신정 겨울가정학습주간"
+      detail: "연말·신정 겨울가정학습주간 운영"
     }
   ],
   weeklyFixed: {
     2: "16:30 영어놀이터",
     4: "미술학원"
   },
+  routines: [
+    {
+      id: "1",
+      step: 1,
+      title: "기상 & 기지개",
+      subtitle: "물 한 잔 마시고 씩씩하게 일어나요",
+      image: "routine-1.png",
+      bg: "#FFF5D6"
+    },
+    {
+      id: "2",
+      step: 2,
+      title: "치카치카 양치",
+      subtitle: "거울 보고 구석구석 깨끗하게 닦아요",
+      image: "routine-2.png",
+      bg: "#DCF7F2"
+    },
+    {
+      id: "3",
+      step: 3,
+      title: "예쁜 옷 갈아입기",
+      subtitle: "오늘 날씨에 맞는 옷을 스스로 입어요",
+      image: "routine-3.png",
+      bg: "#FFE4EE"
+    },
+    {
+      id: "4",
+      step: 4,
+      title: "등원 준비 완료!",
+      subtitle: "가방 메고 엄마랑 하이파이브 인사해요",
+      image: "routine-4.png",
+      bg: "#E2F2FF"
+    }
+  ],
   studies: [
-    { id: "gitan", title: "기탄수학", amount: "1쪽", sub: "기탄수학 D-1", bg: "#E0F2FE" },
-    { id: "wanja", title: "완자 공부력", amount: "하루치", sub: "한글 바로 쓰기", bg: "#FEF3C7" },
-    { id: "plato", title: "플라토", amount: "하루치", sub: "도형 S단계", bg: "#DCFCE7" },
-    { id: "somacem", title: "소마셈", amount: "하루치", sub: "소마셈 K1", bg: "#FCE7F3" }
+    {
+      id: "gitan",
+      title: "기탄수학",
+      amount: "1쪽",
+      sub: "기탄수학 D-1",
+      icon: "🔢",
+      bg: "#E0F2FE"
+    },
+    {
+      id: "wanja",
+      title: "완자 공부력",
+      amount: "하루치",
+      sub: "한글 바로 쓰기",
+      icon: "✏️",
+      bg: "#FEF3C7"
+    },
+    {
+      id: "plato",
+      title: "플라토",
+      amount: "하루치",
+      sub: "도형 S단계",
+      icon: "🔷",
+      bg: "#DCFCE7"
+    },
+    {
+      id: "somacem",
+      title: "소마셈",
+      amount: "하루치",
+      sub: "소마셈 K1",
+      icon: "🧮",
+      bg: "#FCE7F3"
+    }
   ]
 };
