@@ -1,5 +1,5 @@
 window.ISEO_MORNING_DATA = {
-  updatedAt: "2026-12-23 07:19",
+  updatedAt: "2026-12-24 07:17",
   childName: "이서",
   kindergarten: "예간어린이집 해란초반",
   defaultDeparture: "09:00",
@@ -87,6 +87,24 @@ window.ISEO_MORNING_DATA = {
         { time: "12시", temp: 6, icon: "☁️", pop: 0 },
         { time: "15시", temp: 7, icon: "⛅", pop: 0 },
         { time: "22시", temp: 4, icon: "🌦️", pop: 10 }
+      ]
+    },
+    "2026-12-24": {
+      place: "용인시 처인구 고림동",
+      temp: -1,
+      condition: "대체로 흐림",
+      high: 6,
+      low: -1,
+      feelsLike: 0,
+      dustGrade: "초미세 나쁨",
+      pm10: 53,
+      pm25: 38,
+      outfitTip: "아침 -1°C, 낮 6°C로 흐려요. 파자마 파티 날이니 파자마·내복 위에 따뜻한 겉옷과 초미세먼지 나쁨 대비 마스크를 챙겨 주세요!",
+      hourly: [
+        { time: "08시", temp: -1, icon: "☁️", pop: 0 },
+        { time: "12시", temp: 4, icon: "☁️", pop: 0 },
+        { time: "15시", temp: 6, icon: "☁️", pop: 0 },
+        { time: "19시", temp: 3, icon: "☁️", pop: 0 }
       ]
     }
   },
