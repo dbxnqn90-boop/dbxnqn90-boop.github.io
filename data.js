@@ -1,5 +1,5 @@
 window.ISEO_MORNING_DATA = {
-  updatedAt: "2026-12-29 07:16",
+  updatedAt: "2026-12-30 07:20",
   childName: "이서",
   kindergarten: "예간어린이집 해란초반",
   defaultDeparture: "09:00",
@@ -195,6 +195,24 @@ window.ISEO_MORNING_DATA = {
         { time: "12시", temp: 1, icon: "☀️", pop: 0 },
         { time: "15시", temp: 2, icon: "🌤️", pop: 0 },
         { time: "19시", temp: -1, icon: "🌙", pop: 0 }
+      ]
+    },
+    "2026-12-30": {
+      place: "용인시 처인구 고림동",
+      temp: -5,
+      condition: "맑음 · 낮 구름 많음",
+      high: 4,
+      low: -5,
+      feelsLike: -6,
+      dustGrade: "좋음",
+      pm10: 26,
+      pm25: 14,
+      outfitTip: "아침 -5°C로 춥고 낮엔 4°C까지 올라가요! 두꺼운 패딩 안에 가볍게 겹쳐 입혀 주세요. 미세먼지는 좋음이에요. 내일(12/31)은 눈 소식이 있어요.",
+      hourly: [
+        { time: "08시", temp: -5, icon: "☀️", pop: 0 },
+        { time: "12시", temp: 3, icon: "⛅", pop: 0 },
+        { time: "15시", temp: 4, icon: "☁️", pop: 0 },
+        { time: "19시", temp: 1, icon: "☁️", pop: 0 }
       ]
     }
   },
