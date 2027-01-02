@@ -498,6 +498,23 @@
     color: #0f766e;
   }
 
+  .study-done-banner {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fef08a;
+    border: 2px solid #f59e0b;
+    color: #9a3412;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .study-done-banner.show {
+    display: block;
+  }
+
   /* Week & Meals */
   .week-row {
     padding: 10px 12px;
@@ -605,6 +622,7 @@
       <div class="card card-study">
         <div class="card-head" id="studyHeadIseo">📚 매일 학습량 체크 (0/4)</div>
         <div id="studyListIseo"></div>
+        <div id="studyAllDoneBanner" class="study-done-banner">🏆 짠! 오늘 학습량 모두 완료! 우리 이서 정말 멋져요! 👏</div>
       </div>
 
       <div class="card card-meal">
@@ -667,9 +685,20 @@
     } catch (e) {}
   }
 
+  var lastRenderedDateKey = "";
+
   function updateClock() {
     var now = new Date();
     var dateKey = getDateKey(now);
+    if (lastRenderedDateKey && lastRenderedDateKey !== dateKey) {
+      lastRenderedDateKey = dateKey;
+      renderWeather();
+      renderStudies();
+      renderCalendar();
+      renderEventsAndWeek();
+    } else if (!lastRenderedDateKey) {
+      lastRenderedDateKey = dateKey;
+    }
     var dayName = DAYS[now.getDay()];
     document.getElementById("dateLine").innerHTML =
       now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 (" + dayName + ")";
@@ -769,7 +798,15 @@
     var map = getStudyDoneMap();
     map[id] = !map[id];
     saveStudyDoneMap(map);
+    var list = DATA.studies || [];
+    var doneCount = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (map[list[i].id]) doneCount++;
+    }
     renderStudies();
+    if (list.length > 0 && doneCount === list.length && map[id]) {
+      playBeep();
+    }
   };
 
   function renderStudies() {
@@ -793,8 +830,13 @@
     }
     var hIseo = document.getElementById("studyHeadIseo");
     var lIseo = document.getElementById("studyListIseo");
+    var banner = document.getElementById("studyAllDoneBanner");
     if (hIseo) hIseo.innerHTML = "📚 매일 학습량 체크 (" + doneCount + "/" + list.length + ")";
     if (lIseo) lIseo.innerHTML = html;
+    if (banner) {
+      var allDone = list.length > 0 && doneCount === list.length;
+      banner.className = "study-done-banner" + (allDone ? " show" : "");
+    }
   }
 
   var calYear = new Date().getFullYear();
