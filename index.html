@@ -641,10 +641,10 @@
 
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20270102b"></script>
 <script>
 (function() {
-  var DATA = window.ISEO_DASHBOARD_DATA || {};
+  var DATA = window.ISEO_DASHBOARD_DATA || window.ISEO_MORNING_DATA || {};
   var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
   var cheerIdx = 0;
   var alarmDismissedDate = "";
